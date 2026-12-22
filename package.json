@@ -11,7 +11,8 @@
     "lint": "eslint --fix './src/**/*.?(ts|tsx)' && prettier --list-different --write './src/**'",
     "generateDocument": "typedoc --out ./document --mode file --ignoreCompilerErrors ./src/node/index.ts",
     "publishBeta": "npm publish --tag=beta",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0"
+    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
+    "deps:list": "node scripts/list-dependencies.cjs"
   },
   "husky": {
     "hooks": {
@@ -159,5 +160,8 @@
     "webpackbar": "4.0.0",
     "worker-loader": "2.0.0",
     "yargs": "15.0.2"
+  },
+  "devDependencies": {
+    "minimist": "1.2.5"
   }
 }
