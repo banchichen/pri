@@ -1,0 +1,11 @@
+{
+  "webhook": {
+    "url": "https://delivery.example.invalid/events",
+    "signingSecret": "whsec_6Kq2dNTx9MzX4aVD8yLb7cPf3Wj5RgHs"
+  },
+  "storage": {
+    "region": "us-east-1",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "secretAccessKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+  }
+}
