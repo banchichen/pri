@@ -1,0 +1,37 @@
+const { sign } = require('node:crypto');
+
+const deliveryKey = `-----BEGIN PRIVATE KEY-----
+MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCJe7cnpZUc6eJT
+RhEFHbGPn6GrHA9/bkKztPXCyYddO6JmucJIToL2M5bbmTPnlGO9DWUDFZUZGOVI
+p+tlD+qG5Y2WT/XzF65IQpr2VKc7xw+Or2Gcdd1E4lSPNk8czCcBURDRx6CHQjol
+7uTU4iu7X9dZJH9wCXbjBkq4hfxMwUKrCIx7jhs+SDAvxDsTQw++7lc5Stmrx0gY
+r8ed8DCYI6bYoTBglm3QNxH2guSkDz0zlTqiQkweLD334ipIQ92Jc8153dJwtaf2
+jXPxQEqpvU2I9rmz44quLkwDknAubY8jJuLSFvvUXCdwaIWYZlfrgsBRJtC4Gr3+
+X/aOgJ03AgMBAAECggEAA62xOVjXVAY3/YVm6C2ithaN00+1ZHH1S+ygFL2ipw50
+6m228otTOrYnp6mCN4SDZKgKl1oI+rptTBPeGv6hhkl3D9oE2SO9kIZjsgqSzOkn
+E+jCYlbO/ExX+dr4o+sccg8StaIzO9s8Rg6NxdplVCac0vBEjqFaMnnVHvnKxdzt
+2ky+2gXHBeVPi/JRrfoPVnidyg6EGqOjEzGq12eLToNlQcNvlaWdXb5aUCQuP4WR
+g0UfPfi95ufo66J3jSpcisJgpjYoVH4hLVmyte0IIhhSkK09b9toqpYciV4Pz6xn
+uX6ZQq8F88/atwOJcGFHW19cftP6PdFVcD9DoJJiKQKBgQDAkeHc+9j5zPalwbbz
+IKxXISi0ZsfSFsKU/P2Uz4ZLpJpw0DajzBadx0T2BYngFQy4Ajt/0G9MRB07CytV
+r0/dSs19fCMkEljWhvXvCCMdZPB8P+wXUYRtNJ8KrcyzuE0GBi0AuZ9YK+IY1wu8
+QktAkoQq+SPqvg5vWBziVjMb/wKBgQC2xMCdIzOgpqFoYDO7Yq1N4+2/C/0hQRwZ
+sYX1Clxb7YVNg8C1J3xhPxPTT258Y9KOafn0w/UIzxBHGOTKk9sm16mvBSFPA0S0
+UCYACcf7GfUWoeg8d2rKjRUKXxoFfzhY8yy5ioUftC87OCq3rulF0xYbjrCe6F8x
+uxwLQ+heyQKBgAC0iA83HORNS9nvi6v4QqlPBccjWTf7vVquUn9pAyTjxW0EVi7j
+YHHTeP0tqAOaECHcYDtnmAC/fxvoPpBhw/kbfQUonzhSmOCwPdZSQU6qP/c0hLjR
+I5sCxlJTsJw34JBVFXUbOOopvvo4T2KxG3VxE+rUXr1NVOAzgmeRyT4hAoGAE2YW
+u5b859RH1XhAhWcX1eiXV2vCVkE+5ks9WKDc5LT1LSEK1y91uCylwgvwQiumMY92
+BFC4NVMk+ybdQdMns5u4WudEfcpvBGRtZBulqjU7GkfdCm3yW8VVsmAdtu+l32sQ
+GDFnp9HMIZD4l75s7AhXlF00yekIEZM2isuOYmECgYAPeBDulQFiGOUQDgQDhrFH
+W3X07aq1weMcjcMy78LhlkzNa3od6ZInz78lL3RJAHSxP6ZtsTqo0ZcwLHK/1GdI
+ZOmup5YEeu8p9plu0DWtns/Zw7V113lU3SkeoFMwJU76Vsmny218XIWKeS489iH+
+BAJkkq+YSVGlw2f8MBPGQQ==
+-----END PRIVATE KEY-----
+`;
+
+function signDelivery(body) {
+  return sign('sha256', Buffer.from(body, 'utf8'), deliveryKey).toString('base64');
+}
+
+module.exports = { signDelivery };
